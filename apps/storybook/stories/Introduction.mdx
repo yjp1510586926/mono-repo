@@ -1,0 +1,63 @@
+import type { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# YJP UI 组件库
+
+欢迎使用 **YJP UI** 组件库!
+
+## 🎯 项目简介
+
+YJP UI 是一个基于 **React + TypeScript** 的企业级组件库,采用现代化的 Monorepo 架构进行管理。
+
+### 技术栈
+
+- **包管理**: pnpm workspace
+- **构建系统**: Turborepo
+- **版本管理**: Changesets
+- **组件构建**: Vite
+- **文档**: Storybook
+- **类型检查**: TypeScript
+
+## 📦 包结构
+
+项目采用 Monorepo 架构,包含以下包:
+
+- **@yjp/components**: 核心组件库
+- **@yjp/utils**: 工具函数库
+- **@yjp/hooks**: React Hooks 库
+- **@yjp/theme**: 主题配置
+
+## 🚀 快速开始
+
+### 安装
+
+```bash
+pnpm add @yjp/components
+```
+
+### 使用
+
+```tsx
+import { Button } from '@yjp/components';
+import '@yjp/components/dist/style.css';
+
+function App() {
+  return (
+    <Button type="primary" onClick={() => alert('Hello!')}>
+      点击我
+    </Button>
+  );
+}
+```
+
+## 🎨 设计原则
+
+- **简洁**: 简洁的 API 设计,易于使用
+- **灵活**: 支持自定义样式和主题
+- **类型安全**: 完整的 TypeScript 类型定义
+- **高性能**: 优化的构建产物,支持 Tree-shaking
+
+## 📖 浏览组件
+
+在左侧导航栏中选择组件查看详细文档和示例。

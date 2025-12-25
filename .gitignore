@@ -1,0 +1,10 @@
+node_modules
+dist
+lib
+.turbo
+.next
+coverage
+pnpm-lock.yaml
+*.log
+.DS_Store
+.husky
