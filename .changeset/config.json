@@ -6,6 +6,10 @@
   "linked": [],
   "access": "restricted",
   "baseBranch": "main",
+  "___comment___": "updateInternalDependencies 控制内部依赖更新策略:",
+  "___comment2___": "- 'patch': B更新时,依赖B的A会自动发布patch版本",
+  "___comment3___": "- 'minor': B更新时,依赖B的A会自动发布minor版本",
+  "___comment4___": "- false: B更新时,A不会自动发版(需手动创建changeset)",
   "updateInternalDependencies": "patch",
   "ignore": []
 }

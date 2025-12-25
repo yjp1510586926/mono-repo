@@ -1,0 +1,68 @@
+#!/bin/bash
+
+# 版本发布示例脚本
+# 演示如何使用 Changesets 进行版本管理
+
+echo "📦 YJP UI 版本发布流程示例"
+echo "================================"
+echo ""
+
+echo "当前配置: updateInternalDependencies = 'patch'"
+echo "这意味着: 当 @yjp/components 更新时, @yjp/storybook 会自动发布 patch 版本"
+echo ""
+
+echo "步骤 1: 创建 changeset"
+echo "运行: pnpm changeset"
+echo ""
+echo "你会看到:"
+echo "  🦋  Which packages would you like to include?"
+echo "  ◯ @yjp/components"
+echo "  ◯ @yjp/utils"
+echo "  ◯ @yjp/storybook"
+echo ""
+echo "选择要发布的包,然后选择版本类型:"
+echo "  ◯ patch (0.1.0 → 0.1.1) - Bug 修复"
+echo "  ◯ minor (0.1.0 → 0.2.0) - 新功能"
+echo "  ◯ major (0.1.0 → 1.0.0) - 破坏性更新"
+echo ""
+
+echo "步骤 2: 更新版本号"
+echo "运行: pnpm version-packages"
+echo ""
+echo "Changesets 会:"
+echo "  ✓ 更新选中包的 package.json 版本号"
+echo "  ✓ 自动更新依赖这些包的其他包 (根据 updateInternalDependencies 配置)"
+echo "  ✓ 生成 CHANGELOG.md"
+echo ""
+
+echo "示例:"
+echo "  如果你选择发布 @yjp/components patch 版本:"
+echo "  - @yjp/components: 0.1.0 → 0.1.1"
+echo "  - @yjp/storybook: 0.1.0 → 0.1.1 (自动,因为它依赖 @yjp/components)"
+echo ""
+
+echo "步骤 3: 提交更改"
+echo "运行: git add . && git commit -m 'chore: release'"
+echo ""
+
+echo "步骤 4: 发布到 npm"
+echo "运行: pnpm release"
+echo ""
+echo "这会:"
+echo "  ✓ 构建所有包"
+echo "  ✓ 发布到 npm (或私有 registry)"
+echo "  ✓ 创建 git tags"
+echo ""
+
+echo "================================"
+echo "💡 提示:"
+echo ""
+echo "1. 如果不想自动发版,修改 .changeset/config.json:"
+echo "   \"updateInternalDependencies\": false"
+echo ""
+echo "2. 查看待发布的更改:"
+echo "   pnpm changeset status"
+echo ""
+echo "3. 查看详细文档:"
+echo "   cat docs/VERSION_MANAGEMENT.md"
+echo ""

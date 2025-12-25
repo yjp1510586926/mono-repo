@@ -75,6 +75,26 @@ pnpm version-packages # 更新版本
 pnpm release          # 发布到 npm
 ```
 
+### 内部依赖自动更新
+
+当前配置:**B 包更新时,依赖 B 的 A 包会自动发布 patch 版本**
+
+例如:
+
+- `@yjp/components` 从 0.1.0 → 0.1.1
+- `@yjp/storybook` 会自动从 0.1.0 → 0.1.1
+
+**修改策略:**
+编辑 `.changeset/config.json` 中的 `updateInternalDependencies`:
+
+- `"patch"`: 自动发布 patch 版本 (推荐)
+- `"minor"`: 自动发布 minor 版本
+- `false`: 不自动发版,需手动创建 changeset
+
+详见 [版本管理文档](./docs/VERSION_MANAGEMENT.md)
+
+````
+
 ## 🎨 开发新组件
 
 ### 1. 创建组件
@@ -97,7 +117,7 @@ export const Input: React.FC<InputProps> = ({ value, onChange, placeholder }) =>
     <input className="yjp-input" value={value} onChange={onChange} placeholder={placeholder} />
   );
 };
-```
+````
 
 ### 2. 导出组件
 
