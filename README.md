@@ -91,10 +91,6 @@ pnpm release          # 发布到 npm
 - `"minor"`: 自动发布 minor 版本
 - `false`: 不自动发版,需手动创建 changeset
 
-详见 [版本管理文档](./docs/VERSION_MANAGEMENT.md)
-
-````
-
 ## 🎨 开发新组件
 
 ### 1. 创建组件
@@ -117,7 +113,7 @@ export const Input: React.FC<InputProps> = ({ value, onChange, placeholder }) =>
     <input className="yjp-input" value={value} onChange={onChange} placeholder={placeholder} />
   );
 };
-````
+```
 
 ### 2. 导出组件
 
